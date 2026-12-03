@@ -13,10 +13,29 @@ export const GlobalStyles = createGlobalStyle`
 
   body {
     font-family: 'Poppins', sans-serif;
-    background: ${({ theme }) => theme.background};
-    color: ${({ theme }) => theme.text};
+    background: #0f172a;
+    color: #f8fafc;
     line-height: 1.6;
     overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0f172a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, #2563eb, #818cf8);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3b82f6;
+  }
+
+  ::selection {
+    background: rgba(37, 99, 235, 0.35);
+    color: #f8fafc;
   }
 
   a {
@@ -32,19 +51,5 @@ export const GlobalStyles = createGlobalStyle`
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 20px;
-  }
-
-  section {
-    padding: 80px 0;
-  }
-
-  .section-title {
-    font-size: 2.5rem;
-    text-align: center;
-    margin-bottom: 3rem;
-    position: relative;
-    display: inline-block;
-    left: 50%;
-    transform: translateX(-50%);
   }
 `;

@@ -10,6 +10,12 @@ export const theme = {
     accent: '#3b82f6',
     white: '#ffffff',
     black: '#000000',
+    gradientPrimary: 'linear-gradient(135deg, #2563eb 0%, #818cf8 100%)',
+    gradientText: 'linear-gradient(135deg, #f8fafc 25%, #93c5fd 55%, #818cf8 85%)',
+    gradientBar: 'linear-gradient(90deg, #2563eb 0%, #818cf8 60%, #06b6d4 100%)',
+    glow: '0 0 25px rgba(37, 99, 235, 0.4), 0 0 50px rgba(37, 99, 235, 0.15)',
+    glassBackground: 'rgba(30, 41, 59, 0.5)',
+    glassBorder: 'rgba(255, 255, 255, 0.07)',
   },
   fonts: {
     primary: '"Poppins", sans-serif',
