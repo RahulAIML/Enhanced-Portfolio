@@ -15,6 +15,10 @@ const pulse = keyframes`
   50%       { box-shadow: 0 0 0 8px rgba(37,99,235,0); }
 `;
 
+const EMAILJS_SERVICE_ID  = 'service_92v6j7w';
+const EMAILJS_TEMPLATE_ID = 'template_r8aii01';
+const EMAILJS_PUBLIC_KEY  = 'p6-GidjVuNheSN9Xb';
+
 const ContactSection = styled.section`
   padding: 100px 5%;
   background: ${theme.colors.backgroundLight};
@@ -107,6 +111,10 @@ const BigLine = styled.h3`
 
   @media (max-width: ${theme.breakpoints.md}) {
     font-size: 1.5rem;
+  }
+
+  @media (max-width: ${theme.breakpoints.sm}) {
+    font-size: 2rem;
   }
 `;
 

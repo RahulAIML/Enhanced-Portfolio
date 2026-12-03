@@ -77,6 +77,44 @@ const Orb3 = styled(Orb)`
   animation: ${floatOrb3} 18s ease-in-out infinite;
 `;
 
+const ScrollIndicator = styled(motion.div)`
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  z-index: 2;
+
+  span {
+    color: ${theme.colors.textSecondary};
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .chevron {
+    width: 22px;
+    height: 22px;
+    border-right: 2px solid ${theme.colors.primary};
+    border-bottom: 2px solid ${theme.colors.primary};
+    transform: rotate(45deg);
+    animation: bounce 1.6s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: rotate(45deg) translateY(0); opacity: 1; }
+    50%       { transform: rotate(45deg) translateY(7px); opacity: 0.5; }
+  }
+
+  @media (max-width: ${theme.breakpoints.md}) {
+    display: none;
+  }
+`;
+
 const HeroContent = styled.div`
   max-width: 1200px;
   margin: 0 auto;

@@ -39,6 +39,10 @@ const SectionTitle = styled(motion.h2)`
     border-radius: 2px;
     margin: 12px auto 0;
   }
+
+  @media (max-width: ${theme.breakpoints.sm}) {
+    font-size: 2rem;
+  }
 `;
 
 const SectionSub = styled(motion.p)`
