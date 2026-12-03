@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import styled, { keyframes } from 'styled-components';
 import { theme } from '../../styles/theme';
-import { FiGithub, FiLinkedin, FiArrowRight, FiTerminal } from 'react-icons/fi';
+import { FiGithub, FiLinkedin, FiArrowRight, FiTerminal, FiFileText } from 'react-icons/fi';
 
 const floatOrb1 = keyframes`
   0%, 100% { transform: translate(0, 0) scale(1); }
@@ -383,13 +383,13 @@ const Hero = () => {
               Get In Touch <FiArrowRight />
             </CTAButton>
             <GhostButton
-              href="https://github.com/RahulAIML"
+              href="https://www.linkedin.com/in/buddhadeb-bhattacharya-005768299/"
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
             >
-              <FiGithub /> GitHub
+              <FiFileText /> View Resume
             </GhostButton>
           </ButtonRow>
 

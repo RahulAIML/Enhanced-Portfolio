@@ -62,6 +62,26 @@ const NavItemLink = styled.a`
   }
 `;
 
+const HireMeBtn = styled(motion.a)`
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%);
+  color: #fff;
+  padding: 0.45rem 1.1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 0 16px rgba(167,139,250,0.3);
+  transition: box-shadow 0.3s ease;
+  white-space: nowrap;
+
+  &:hover { box-shadow: 0 0 28px rgba(167,139,250,0.55); }
+
+  @media (max-width: ${theme.breakpoints.lg}) { display: none; }
+`;
+
 const HamburgerBtn = styled.button`
   display: none;
   font-size: 1.3rem;
@@ -221,6 +241,15 @@ const Navbar = () => {
             </motion.li>
           ))}
         </DesktopLinks>
+
+        <HireMeBtn
+          href="#contact"
+          onClick={(e) => { e.preventDefault(); scrollTo('contact'); }}
+          whileHover={{ scale: 1.04 }}
+          whileTap={{ scale: 0.96 }}
+        >
+          Hire Me
+        </HireMeBtn>
 
         <HamburgerBtn
           onClick={() => setIsOpen((v) => !v)}
