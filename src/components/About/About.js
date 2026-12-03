@@ -192,18 +192,18 @@ const SkillItem = styled(motion.div)`
 
 const About = () => {
   const skills = [
-    'Python',
-    'Large Language Models (LLM)',
-    'RAG Systems',
+    'Python & TypeScript',
+    'Multi-Agent Systems (LangGraph)',
+    'Google Gemini & LLMs',
+    'YOLOv8 & Computer Vision',
+    'RAG & Document AI',
+    'FastAPI & Django REST',
+    'Docker & Render',
+    'Make / Zapier Automation',
+    'HubSpot & Twilio APIs',
     'Hugging Face Transformers',
-    'LangChain',
-    'LayoutLM / Donut',
-    'Django REST Framework',
-    'Docker',
-    'Make (Integromat)',
-    'Zapier',
-    'Pandas & NumPy',
-    'OpenCV',
+    'Next.js & React',
+    'PostgreSQL & SQLite',
   ];
 
   const containerVariants = {
@@ -219,17 +219,18 @@ const About = () => {
   const codeLines = [
     { n: 1,  jsx: <><span className="kw">const</span> <span className="var">engineer</span> <span className="br">= {'{'}</span></> },
     { n: 2,  jsx: <>&nbsp;&nbsp;<span className="prop">name</span><span className="br">:</span> <span className="str">"Buddhadeb Bhattacharya"</span><span className="br">,</span></> },
-    { n: 3,  jsx: <>&nbsp;&nbsp;<span className="prop">role</span><span className="br">:</span> <span className="str">"AI & Automation Engineer"</span><span className="br">,</span></> },
-    { n: 4,  jsx: <>&nbsp;&nbsp;<span className="prop">focus</span><span className="br">: [</span></> },
-    { n: 5,  jsx: <>&nbsp;&nbsp;&nbsp;&nbsp;<span className="str">"LLM Systems & RAG"</span><span className="br">,</span></> },
-    { n: 6,  jsx: <>&nbsp;&nbsp;&nbsp;&nbsp;<span className="str">"Intelligent Document Processing"</span><span className="br">,</span></> },
-    { n: 7,  jsx: <>&nbsp;&nbsp;&nbsp;&nbsp;<span className="str">"Workflow Automation"</span><span className="br">,</span></> },
-    { n: 8,  jsx: <>&nbsp;&nbsp;&nbsp;&nbsp;<span className="str">"Backend AI (Django, Docker)"</span><span className="br">,</span></> },
-    { n: 9,  jsx: <>&nbsp;&nbsp;<span className="br">],</span></> },
-    { n: 10, jsx: <>&nbsp;&nbsp;<span className="prop">stack</span><span className="br">:</span> <span className="br">[</span><span className="str">"Python"</span><span className="br">,</span> <span className="str">"HuggingFace"</span><span className="br">,</span></> },
-    { n: 11, jsx: <>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span className="str">"LangChain"</span><span className="br">,</span> <span className="str">"Django"</span><span className="br">,</span> <span className="str">"Docker"</span><span className="br">],</span></> },
-    { n: 12, jsx: <>&nbsp;&nbsp;<span className="prop">available</span><span className="br">:</span> <span className="kw">true</span><span className="br">,</span></> },
-    { n: 13, jsx: <><span className="br">{'}'}</span><span className="cmt">;</span></> },
+    { n: 3,  jsx: <>&nbsp;&nbsp;<span className="prop">location</span><span className="br">:</span> <span className="str">"Toronto, Canada"</span><span className="br">,</span></> },
+    { n: 4,  jsx: <>&nbsp;&nbsp;<span className="prop">role</span><span className="br">:</span> <span className="str">"AI Researcher @ Rolplay.ai"</span><span className="br">,</span></> },
+    { n: 5,  jsx: <>&nbsp;&nbsp;<span className="prop">focus</span><span className="br">: [</span></> },
+    { n: 6,  jsx: <>&nbsp;&nbsp;&nbsp;&nbsp;<span className="str">"Multi-Agent AI Systems"</span><span className="br">,</span></> },
+    { n: 7,  jsx: <>&nbsp;&nbsp;&nbsp;&nbsp;<span className="str">"LLM & RAG Pipelines"</span><span className="br">,</span></> },
+    { n: 8,  jsx: <>&nbsp;&nbsp;&nbsp;&nbsp;<span className="str">"Computer Vision (YOLOv8)"</span><span className="br">,</span></> },
+    { n: 9,  jsx: <>&nbsp;&nbsp;&nbsp;&nbsp;<span className="str">"Workflow Automation"</span><span className="br">,</span></> },
+    { n: 10, jsx: <>&nbsp;&nbsp;<span className="br">],</span></> },
+    { n: 11, jsx: <>&nbsp;&nbsp;<span className="prop">stack</span><span className="br">:</span> <span className="br">[</span><span className="str">"Python"</span><span className="br">,</span> <span className="str">"LangGraph"</span><span className="br">,</span></> },
+    { n: 12, jsx: <>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span className="str">"Gemini"</span><span className="br">,</span> <span className="str">"FastAPI"</span><span className="br">,</span> <span className="str">"Docker"</span><span className="br">],</span></> },
+    { n: 13, jsx: <>&nbsp;&nbsp;<span className="prop">available</span><span className="br">:</span> <span className="kw">true</span><span className="br">,</span></> },
+    { n: 14, jsx: <><span className="br">{'}'}</span><span className="cmt">;</span></> },
   ];
 
   return (
@@ -287,16 +288,16 @@ const About = () => {
             </StatusBadge>
 
             <Para variants={itemVariants}>
-              I build AI-powered automation systems that solve real operational problems. My work combines
-              Generative AI, NLP, and backend engineering to design production-ready intelligent systems
-              that move beyond experimentation into real deployment.
+              I'm an AI Engineer based in Toronto, currently building intelligent systems at Rolplay.ai.
+              My work spans multi-agent architectures, LLM-powered automation, and computer vision —
+              from a final-year 11-agent LangGraph surveillance platform (AwareX) to a production
+              WhatsApp AI coaching assistant used by real sales teams.
             </Para>
 
             <Para variants={itemVariants}>
-              I specialize in LLM-powered applications, RAG-based systems, intelligent document processing
-              (OCR + NLP + Transformer models), and workflow automation through API orchestration. Currently
-              focused on integrating LLMs with backend infrastructure to automate workflows and optimize
-              operational pipelines at RolPlay (Mexico).
+              Previously at 99IDEAS INFOTECH, I fine-tuned Gemma on custom datasets and built production
+              document processing pipelines using LayoutLM and Donut. I combine Python, Gemini,
+              FastAPI, and Docker to ship real AI — not just notebooks.
             </Para>
 
             <Para variants={itemVariants}>

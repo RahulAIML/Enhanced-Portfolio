@@ -4,7 +4,7 @@ import styled from 'styled-components';
 import { theme } from '../../styles/theme';
 import { FaCode, FaServer, FaDatabase, FaLaptopCode, FaTools, FaGithub, FaDocker, FaRobot, FaPlug } from 'react-icons/fa';
 import { DiPython, DiJava, DiJavascript, DiHtml5, DiCss3, DiVisualstudio } from 'react-icons/di';
-import { SiDjango, SiFlask, SiStreamlit, SiGit, SiPostman, SiJupyter, SiPandas, SiNumpy, SiTensorflow, SiPytorch, SiZapier } from 'react-icons/si';
+import { SiDjango, SiFlask, SiStreamlit, SiGit, SiPostman, SiJupyter, SiPandas, SiNumpy, SiTensorflow, SiPytorch, SiZapier, SiGooglegemini, SiNextdotjs, SiFastapi, SiTypescript } from 'react-icons/si';
 import { AiOutlineConsoleSql } from 'react-icons/ai';
 
 const SkillsSection = styled.section`
@@ -160,10 +160,12 @@ const skillsData = [
     title: 'LLM & Generative AI',
     icon: <FaRobot />,
     skills: [
+      { name: 'Google Gemini API', level: 90, icon: <SiGooglegemini /> },
       { name: 'Large Language Models (LLM)', level: 88, icon: <FaRobot /> },
+      { name: 'LangGraph (Multi-Agent)', level: 85, icon: <FaRobot /> },
       { name: 'RAG Systems', level: 85, icon: <FaRobot /> },
       { name: 'LayoutLM / Donut', level: 78, icon: <FaCode /> },
-      { name: 'Prompt Engineering', level: 85, icon: <FaRobot /> },
+      { name: 'Prompt Engineering', level: 87, icon: <FaRobot /> },
     ],
   },
   {
@@ -172,40 +174,46 @@ const skillsData = [
     skills: [
       { name: 'Make (Integromat)', level: 82, icon: <FaPlug /> },
       { name: 'Zapier', level: 80, icon: <SiZapier /> },
-      { name: 'CRM & Webhook Automation', level: 78, icon: <FaPlug /> },
-      { name: 'Email & WhatsApp Workflows', level: 80, icon: <FaPlug /> },
+      { name: 'Twilio (WhatsApp API)', level: 78, icon: <FaPlug /> },
+      { name: 'HubSpot CRM API', level: 75, icon: <FaPlug /> },
+      { name: 'Webhook Pipelines', level: 80, icon: <FaPlug /> },
     ],
   },
   {
     title: 'Programming Languages',
     icon: <FaCode />,
     skills: [
-      { name: 'Python', level: 85, icon: <DiPython /> },
-      { name: 'Java', level: 80, icon: <DiJava /> },
-      { name: 'JavaScript', level: 75, icon: <DiJavascript /> },
+      { name: 'Python', level: 90, icon: <DiPython /> },
+      { name: 'TypeScript', level: 78, icon: <SiTypescript /> },
+      { name: 'JavaScript', level: 78, icon: <DiJavascript /> },
+      { name: 'Java', level: 75, icon: <DiJava /> },
     ],
   },
   {
     title: 'Database & Query Language',
     icon: <FaDatabase />,
     skills: [
+      { name: 'PostgreSQL', level: 80, icon: <AiOutlineConsoleSql /> },
       { name: 'MySQL', level: 80, icon: <AiOutlineConsoleSql /> },
-      { name: 'SQLite', level: 75, icon: <AiOutlineConsoleSql /> },
+      { name: 'SQLite', level: 78, icon: <AiOutlineConsoleSql /> },
     ],
   },
   {
-    title: 'Frameworks',
+    title: 'Frameworks & Backend',
     icon: <FaLaptopCode />,
     skills: [
-      { name: 'Django', level: 82, icon: <SiDjango /> },
-      { name: 'Streamlit', level: 78, icon: <SiStreamlit /> },
-      { name: 'Flask', level: 75, icon: <SiFlask /> },
+      { name: 'FastAPI', level: 82, icon: <SiFastapi /> },
+      { name: 'Django REST Framework', level: 82, icon: <SiDjango /> },
+      { name: 'Flask', level: 78, icon: <SiFlask /> },
+      { name: 'Streamlit', level: 80, icon: <SiStreamlit /> },
     ],
   },
   {
-    title: 'Web Technologies',
+    title: 'Web & Frontend',
     icon: <FaCode />,
     skills: [
+      { name: 'Next.js', level: 75, icon: <SiNextdotjs /> },
+      { name: 'React', level: 80, icon: <FaCode /> },
       { name: 'HTML5', level: 85, icon: <DiHtml5 /> },
       { name: 'CSS3', level: 80, icon: <DiCss3 /> },
     ],
