@@ -34,7 +34,7 @@ const SectionTitle = styled(motion.h2)`
     display: block;
     width: 80px;
     height: 3px;
-    background: linear-gradient(90deg, ${theme.colors.primary}, #818cf8);
+    background: linear-gradient(90deg, #7c3aed, #a78bfa);
     border-radius: 2px;
     margin: 12px auto 0;
   }
@@ -61,11 +61,11 @@ const Filters = styled.div`
 
 const FilterButton = styled(motion.button)`
   background: ${({ $active }) => $active
-    ? 'linear-gradient(135deg, #2563eb 0%, #818cf8 100%)'
+    ? 'linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%)'
     : 'transparent'};
   border: 1px solid ${({ $active }) => $active
     ? 'transparent'
-    : 'rgba(37,99,235,0.35)'};
+    : 'rgba(167,139,250,0.35)'};
   color: ${({ $active }) => $active ? '#fff' : theme.colors.primary};
   padding: 0.5rem 1.6rem;
   border-radius: 999px;
@@ -73,10 +73,10 @@ const FilterButton = styled(motion.button)`
   cursor: pointer;
   font-family: inherit;
   transition: all 0.25s ease;
-  box-shadow: ${({ $active }) => $active ? '0 0 18px rgba(37,99,235,0.35)' : 'none'};
+  box-shadow: ${({ $active }) => $active ? '0 0 18px rgba(167,139,250,0.35)' : 'none'};
 
   &:hover {
-    background: ${({ $active }) => !$active && 'rgba(37,99,235,0.08)'};
+    background: ${({ $active }) => !$active && 'rgba(167,139,250,0.08)'};
     border-color: ${theme.colors.primary};
   }
 `;
@@ -96,8 +96,8 @@ const ProjectThumb = styled.div`
   border-radius: 10px;
   background: ${({ $category }) =>
     $category === 'aiml'
-      ? 'linear-gradient(135deg, #0c4a6e 0%, #0ea5e9 40%, #22c55e 100%)'
-      : 'linear-gradient(135deg, #312e81 0%, #6366f1 40%, #22d3ee 100%)'};
+      ? 'linear-gradient(135deg, #1e1b4b 0%, #4c1d95 40%, #34d399 100%)'
+      : 'linear-gradient(135deg, #1a1a2e 0%, #7c3aed 40%, #fb923c 100%)'};
   display: flex;
   align-items: center;
   justify-content: center;
@@ -137,14 +137,14 @@ const ProjectCard = styled(motion.div)`
     left: 0;
     right: 0;
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(37,99,235,0.6), transparent);
+    background: linear-gradient(90deg, transparent, rgba(167,139,250,0.6), transparent);
     opacity: 0;
     transition: opacity 0.3s ease;
   }
 
   &:hover {
-    border-color: rgba(37,99,235,0.3);
-    box-shadow: 0 20px 45px rgba(0,0,0,0.4), 0 0 25px rgba(37,99,235,0.08);
+    border-color: rgba(167,139,250,0.3);
+    box-shadow: 0 20px 45px rgba(0,0,0,0.4), 0 0 25px rgba(167,139,250,0.08);
     transform: translateY(-6px);
 
     &::before { opacity: 1; }
@@ -190,10 +190,10 @@ const ProjectCard = styled(motion.div)`
     span {
       font-size: 0.75rem;
       color: ${theme.colors.primary};
-      background: rgba(37,99,235,0.1);
+      background: rgba(167,139,250,0.1);
       padding: 0.2rem 0.65rem;
       border-radius: 999px;
-      border: 1px solid rgba(37,99,235,0.18);
+      border: 1px solid rgba(167,139,250,0.18);
     }
   }
 

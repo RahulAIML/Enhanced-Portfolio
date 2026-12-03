@@ -19,7 +19,7 @@ const AboutSection = styled.section`
     position: absolute;
     width: 500px;
     height: 500px;
-    background: radial-gradient(circle, rgba(37,99,235,0.07), transparent 70%);
+    background: radial-gradient(circle, rgba(124,58,237,0.12), transparent 70%);
     top: -100px;
     left: -100px;
     border-radius: 50%;
@@ -48,7 +48,7 @@ const SectionTitle = styled(motion.h2)`
     display: block;
     width: 80px;
     height: 3px;
-    background: linear-gradient(90deg, ${theme.colors.primary}, #818cf8);
+    background: linear-gradient(90deg, #7c3aed, #a78bfa);
     border-radius: 2px;
     margin: 12px auto 0;
   }
@@ -80,10 +80,10 @@ const TechProfileCard = styled(motion.div)`
   min-width: 300px;
   background: #0d1117;
   border-radius: 14px;
-  border: 1px solid rgba(37,99,235,0.3);
+  border: 1px solid rgba(124,58,237,0.3);
   overflow: hidden;
   font-family: 'Fira Code', 'Courier New', monospace;
-  box-shadow: 0 0 50px rgba(37,99,235,0.1), 0 10px 40px rgba(0,0,0,0.5);
+  box-shadow: 0 0 50px rgba(124,58,237,0.12), 0 10px 40px rgba(0,0,0,0.5);
   animation: ${floatCard} 6s ease-in-out infinite;
   flex-shrink: 0;
 

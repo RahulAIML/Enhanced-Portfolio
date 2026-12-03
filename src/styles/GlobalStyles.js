@@ -13,8 +13,8 @@ export const GlobalStyles = createGlobalStyle`
 
   body {
     font-family: 'Poppins', sans-serif;
-    background: #0f172a;
-    color: #f8fafc;
+    background: #09090b;
+    color: #fafafa;
     line-height: 1.6;
     overflow-x: hidden;
   }
@@ -23,19 +23,19 @@ export const GlobalStyles = createGlobalStyle`
     width: 5px;
   }
   ::-webkit-scrollbar-track {
-    background: #0f172a;
+    background: #09090b;
   }
   ::-webkit-scrollbar-thumb {
-    background: linear-gradient(to bottom, #2563eb, #818cf8);
+    background: linear-gradient(to bottom, #7c3aed, #a78bfa);
     border-radius: 3px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #3b82f6;
+    background: #a78bfa;
   }
 
   ::selection {
-    background: rgba(37, 99, 235, 0.35);
-    color: #f8fafc;
+    background: rgba(167, 139, 250, 0.3);
+    color: #fafafa;
   }
 
   a {

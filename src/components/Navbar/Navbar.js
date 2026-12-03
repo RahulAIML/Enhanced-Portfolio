@@ -14,7 +14,7 @@ const Nav = styled.nav`
   justify-content: space-between;
   align-items: center;
   padding: 0 5%;
-  background: rgba(15, 23, 42, 0.85);
+  background: rgba(9, 9, 11, 0.85);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   z-index: 1000;
@@ -25,7 +25,7 @@ const Nav = styled.nav`
 const Logo = styled(motion.a)`
   font-size: 1.6rem;
   font-weight: 800;
-  background: linear-gradient(135deg, ${theme.colors.primary}, #818cf8);
+  background: linear-gradient(135deg, #7c3aed, #a78bfa);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -54,11 +54,11 @@ const NavItemLink = styled.a`
   padding: 0.4rem 0.8rem;
   border-radius: 8px;
   display: block;
-  background: ${({ $active }) => $active ? 'rgba(37,99,235,0.1)' : 'transparent'};
+  background: ${({ $active }) => $active ? 'rgba(167,139,250,0.1)' : 'transparent'};
 
   &:hover {
     color: ${theme.colors.primary};
-    background: rgba(37,99,235,0.08);
+    background: rgba(167,139,250,0.08);
   }
 `;
 
@@ -74,7 +74,7 @@ const HamburgerBtn = styled.button`
   border-radius: 8px;
   transition: background 0.2s ease;
 
-  &:hover { background: rgba(37,99,235,0.1); color: ${theme.colors.primary}; }
+  &:hover { background: rgba(167,139,250,0.1); color: ${theme.colors.primary}; }
 
   @media (max-width: ${theme.breakpoints.lg}) {
     display: flex;
@@ -97,7 +97,7 @@ const MobileMenu = styled(motion.div)`
   right: 0;
   width: min(320px, 85vw);
   height: calc(100vh - 70px);
-  background: rgba(15,23,42,0.97);
+  background: rgba(9,9,11,0.97);
   backdrop-filter: blur(20px);
   border-left: 1px solid rgba(255,255,255,0.08);
   z-index: 999;
@@ -118,14 +118,14 @@ const MobileNavItem = styled(motion.a)`
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  background: ${({ $active }) => $active ? 'rgba(37,99,235,0.12)' : 'transparent'};
-  border: 1px solid ${({ $active }) => $active ? 'rgba(37,99,235,0.2)' : 'transparent'};
+  background: ${({ $active }) => $active ? 'rgba(167,139,250,0.12)' : 'transparent'};
+  border: 1px solid ${({ $active }) => $active ? 'rgba(167,139,250,0.2)' : 'transparent'};
   transition: all 0.2s ease;
 
   &:hover {
-    background: rgba(37,99,235,0.1);
+    background: rgba(167,139,250,0.1);
     color: ${theme.colors.primary};
-    border-color: rgba(37,99,235,0.15);
+    border-color: rgba(167,139,250,0.15);
   }
 
   .num {
@@ -190,7 +190,7 @@ const Navbar = () => {
   return (
     <>
       <Nav style={{
-        background: isScrolled ? 'rgba(15,23,42,0.97)' : 'rgba(15,23,42,0.85)',
+        background: isScrolled ? 'rgba(9,9,11,0.97)' : 'rgba(9,9,11,0.85)',
         boxShadow: isScrolled ? '0 4px 24px rgba(0,0,0,0.25)' : 'none',
       }}>
         <Logo

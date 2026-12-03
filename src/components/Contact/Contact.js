@@ -11,13 +11,9 @@ const EMAILJS_TEMPLATE_ID = 'template_r8aii01';
 const EMAILJS_PUBLIC_KEY  = 'p6-GidjVuNheSN9Xb';
 
 const pulse = keyframes`
-  0%, 100% { box-shadow: 0 0 0 0 rgba(37,99,235,0.4); }
-  50%       { box-shadow: 0 0 0 8px rgba(37,99,235,0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(167,139,250,0.4); }
+  50%       { box-shadow: 0 0 0 8px rgba(167,139,250,0); }
 `;
-
-const EMAILJS_SERVICE_ID  = 'service_92v6j7w';
-const EMAILJS_TEMPLATE_ID = 'template_r8aii01';
-const EMAILJS_PUBLIC_KEY  = 'p6-GidjVuNheSN9Xb';
 
 const ContactSection = styled.section`
   padding: 100px 5%;
@@ -30,7 +26,7 @@ const ContactSection = styled.section`
     position: absolute;
     width: 600px;
     height: 600px;
-    background: radial-gradient(circle, rgba(37,99,235,0.07), transparent 70%);
+    background: radial-gradient(circle, rgba(124,58,237,0.07), transparent 70%);
     bottom: -200px;
     right: -100px;
     border-radius: 50%;
@@ -42,7 +38,7 @@ const ContactSection = styled.section`
     position: absolute;
     width: 400px;
     height: 400px;
-    background: radial-gradient(circle, rgba(129,140,248,0.06), transparent 70%);
+    background: radial-gradient(circle, rgba(167,139,250,0.06), transparent 70%);
     top: -100px;
     left: -50px;
     border-radius: 50%;
@@ -68,7 +64,7 @@ const SectionTitle = styled(motion.h2)`
     display: block;
     width: 80px;
     height: 3px;
-    background: linear-gradient(90deg, ${theme.colors.primary}, #818cf8);
+    background: linear-gradient(90deg, #7c3aed, #a78bfa);
     border-radius: 2px;
     margin: 12px auto 0;
   }
@@ -103,7 +99,7 @@ const BigLine = styled.h3`
   margin-bottom: 1.2rem;
 
   span {
-    background: linear-gradient(135deg, ${theme.colors.primary}, #818cf8);
+    background: linear-gradient(135deg, #7c3aed, #a78bfa);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -139,8 +135,8 @@ const ContactMethod = styled(motion.div)`
   .icon-wrap {
     width: 48px;
     height: 48px;
-    background: rgba(37,99,235,0.1);
-    border: 1px solid rgba(37,99,235,0.25);
+    background: rgba(167,139,250,0.1);
+    border: 1px solid rgba(167,139,250,0.25);
     border-radius: 12px;
     display: flex;
     align-items: center;
@@ -187,7 +183,7 @@ const ContactForm = styled(motion.form)`
     left: 0;
     right: 0;
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(37,99,235,0.6), transparent);
+    background: linear-gradient(90deg, #7c3aed, #a78bfa, #34d399, #fb923c, #a78bfa);
   }
 `;
 
@@ -229,8 +225,8 @@ const FormGroup = styled.div`
 
     &:focus {
       outline: none;
-      border-color: ${theme.colors.primary};
-      box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+      border-color: #a78bfa;
+      box-shadow: 0 0 0 3px rgba(167,139,250,0.2);
       background: rgba(30, 41, 59, 0.9);
     }
 
@@ -251,7 +247,7 @@ const SubmitBtn = styled(motion.button)`
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-  background: linear-gradient(135deg, ${theme.colors.primary} 0%, #818cf8 100%);
+  background: linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%);
   color: white;
   border: none;
   padding: 0.9rem 2.2rem;
@@ -260,12 +256,12 @@ const SubmitBtn = styled(motion.button)`
   font-weight: 600;
   font-family: inherit;
   cursor: pointer;
-  box-shadow: 0 0 25px rgba(37,99,235,0.35);
+  box-shadow: 0 0 25px rgba(167,139,250,0.35);
   transition: box-shadow 0.3s ease;
   width: 100%;
 
   &:hover:not(:disabled) {
-    box-shadow: 0 0 40px rgba(37,99,235,0.55);
+    box-shadow: 0 0 40px rgba(167,139,250,0.55);
   }
 
   &:disabled {

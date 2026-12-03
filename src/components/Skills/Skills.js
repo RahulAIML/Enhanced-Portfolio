@@ -32,7 +32,7 @@ const SectionTitle = styled(motion.h2)`
     display: block;
     width: 80px;
     height: 3px;
-    background: linear-gradient(90deg, ${theme.colors.primary}, #818cf8);
+    background: linear-gradient(90deg, #7c3aed, #a78bfa);
     border-radius: 2px;
     margin: 12px auto 0;
   }
@@ -61,7 +61,7 @@ const SkillsContainer = styled.div`
 `;
 
 const SkillCategory = styled(motion.div)`
-  background: rgba(15, 23, 42, 0.6);
+  background: rgba(18,18,21,0.65);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(255,255,255,0.07);
   border-radius: 14px;
@@ -77,14 +77,14 @@ const SkillCategory = styled(motion.div)`
     left: 0;
     right: 0;
     height: 2px;
-    background: linear-gradient(90deg, ${theme.colors.primary}, #818cf8);
+    background: linear-gradient(90deg, #7c3aed, #a78bfa);
     opacity: 0;
     transition: opacity 0.3s ease;
   }
 
   &:hover {
-    border-color: rgba(37,99,235,0.25);
-    box-shadow: 0 12px 30px rgba(0,0,0,0.3), 0 0 18px rgba(37,99,235,0.07);
+    border-color: rgba(167,139,250,0.25);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.3), 0 0 18px rgba(167,139,250,0.08);
     transform: translateY(-4px);
 
     &::before { opacity: 1; }
@@ -151,8 +151,8 @@ const SkillItem = styled(motion.li)`
 const SkillBar = styled(motion.div)`
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, ${theme.colors.primary} 0%, #818cf8 60%, #06b6d4 100%);
-  box-shadow: 0 0 6px rgba(129,140,248,0.4);
+  background: linear-gradient(90deg, #7c3aed 0%, #a78bfa 55%, #34d399 100%);
+  box-shadow: 0 0 6px rgba(167,139,250,0.4);
 `;
 
 const skillsData = [

@@ -53,7 +53,7 @@ const Orb = styled.div`
 const Orb1 = styled(Orb)`
   width: 600px;
   height: 600px;
-  background: radial-gradient(circle, rgba(37,99,235,0.22), transparent 70%);
+  background: radial-gradient(circle, rgba(124,58,237,0.2), transparent 70%);
   top: -150px;
   right: -80px;
   animation: ${floatOrb1} 22s ease-in-out infinite;
@@ -62,7 +62,7 @@ const Orb1 = styled(Orb)`
 const Orb2 = styled(Orb)`
   width: 480px;
   height: 480px;
-  background: radial-gradient(circle, rgba(129,140,248,0.18), transparent 70%);
+  background: radial-gradient(circle, rgba(52,211,153,0.14), transparent 70%);
   bottom: -80px;
   left: -60px;
   animation: ${floatOrb2} 28s ease-in-out infinite;
@@ -71,48 +71,10 @@ const Orb2 = styled(Orb)`
 const Orb3 = styled(Orb)`
   width: 340px;
   height: 340px;
-  background: radial-gradient(circle, rgba(6,182,212,0.14), transparent 70%);
+  background: radial-gradient(circle, rgba(251,146,60,0.1), transparent 70%);
   top: 38%;
   left: 44%;
   animation: ${floatOrb3} 18s ease-in-out infinite;
-`;
-
-const ScrollIndicator = styled(motion.div)`
-  position: absolute;
-  bottom: 2.5rem;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-  cursor: pointer;
-  z-index: 2;
-
-  span {
-    color: ${theme.colors.textSecondary};
-    font-size: 0.75rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
-  .chevron {
-    width: 22px;
-    height: 22px;
-    border-right: 2px solid ${theme.colors.primary};
-    border-bottom: 2px solid ${theme.colors.primary};
-    transform: rotate(45deg);
-    animation: bounce 1.6s ease-in-out infinite;
-  }
-
-  @keyframes bounce {
-    0%, 100% { transform: rotate(45deg) translateY(0); opacity: 1; }
-    50%       { transform: rotate(45deg) translateY(7px); opacity: 0.5; }
-  }
-
-  @media (max-width: ${theme.breakpoints.md}) {
-    display: none;
-  }
 `;
 
 const HeroContent = styled.div`
@@ -130,8 +92,8 @@ const GreetingBadge = styled(motion.div)`
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: rgba(37,99,235,0.1);
-  border: 1px solid rgba(37,99,235,0.3);
+  background: rgba(167,139,250,0.08);
+  border: 1px solid rgba(167,139,250,0.3);
   color: ${theme.colors.primary};
   padding: 0.4rem 1rem;
   border-radius: 999px;
@@ -148,7 +110,7 @@ const Name = styled(motion.h1)`
   margin: 0;
   line-height: 1.05;
   letter-spacing: -0.02em;
-  background: linear-gradient(135deg, #f8fafc 25%, #93c5fd 55%, #818cf8 85%);
+  background: linear-gradient(135deg, #fafafa 20%, #c4b5fd 60%, #a78bfa 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -203,18 +165,18 @@ const CTAButton = styled(motion.a)`
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: linear-gradient(135deg, ${theme.colors.primary} 0%, #818cf8 100%);
+  background: linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%);
   color: white;
   padding: 0.85rem 2rem;
   border-radius: 8px;
   font-weight: 600;
   font-size: 0.95rem;
   text-decoration: none;
-  box-shadow: 0 0 25px rgba(37,99,235,0.35), 0 4px 15px rgba(0,0,0,0.3);
+  box-shadow: 0 0 25px rgba(167,139,250,0.35), 0 4px 15px rgba(0,0,0,0.3);
   transition: box-shadow 0.3s ease;
 
   &:hover {
-    box-shadow: 0 0 40px rgba(37,99,235,0.6), 0 8px 25px rgba(0,0,0,0.4);
+    box-shadow: 0 0 40px rgba(167,139,250,0.6), 0 8px 25px rgba(0,0,0,0.4);
   }
 
   svg { font-size: 1rem; }
@@ -237,7 +199,7 @@ const GhostButton = styled(motion.a)`
   &:hover {
     border-color: ${theme.colors.primary};
     color: ${theme.colors.primary};
-    background: rgba(37,99,235,0.08);
+    background: rgba(167,139,250,0.08);
   }
 
   svg { font-size: 1rem; }
@@ -265,8 +227,8 @@ const SocialLink = styled(motion.a)`
   &:hover {
     border-color: ${theme.colors.primary};
     color: ${theme.colors.primary};
-    background: rgba(37,99,235,0.1);
-    box-shadow: 0 0 14px rgba(37,99,235,0.35);
+    background: rgba(167,139,250,0.1);
+    box-shadow: 0 0 14px rgba(167,139,250,0.35);
   }
 `;
 

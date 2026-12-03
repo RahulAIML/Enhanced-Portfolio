@@ -6,8 +6,8 @@ import { FaBriefcase, FaMapMarkerAlt } from 'react-icons/fa';
 import { FiCalendar } from 'react-icons/fi';
 
 const pulseGlow = keyframes`
-  0%, 100% { box-shadow: 0 0 0 2px ${theme.colors.primary}, 0 0 12px rgba(37,99,235,0.5); }
-  50%       { box-shadow: 0 0 0 2px ${theme.colors.primary}, 0 0 22px rgba(37,99,235,0.8); }
+  0%, 100% { box-shadow: 0 0 0 2px ${theme.colors.primary}, 0 0 12px rgba(167,139,250,0.5); }
+  50%       { box-shadow: 0 0 0 2px ${theme.colors.primary}, 0 0 22px rgba(167,139,250,0.8); }
 `;
 
 const ExperienceSection = styled.section`
@@ -35,7 +35,7 @@ const SectionTitle = styled(motion.h2)`
     display: block;
     width: 80px;
     height: 3px;
-    background: linear-gradient(90deg, ${theme.colors.primary}, #818cf8);
+    background: linear-gradient(90deg, #7c3aed, #a78bfa);
     border-radius: 2px;
     margin: 12px auto 0;
   }
@@ -65,7 +65,7 @@ const Timeline = styled.div`
     top: 18px;
     bottom: 18px;
     width: 2px;
-    background: linear-gradient(to bottom, ${theme.colors.primary} 0%, rgba(37,99,235,0.15) 100%);
+    background: linear-gradient(to bottom, #7c3aed 0%, rgba(124,58,237,0.1) 100%);
     border-radius: 2px;
   }
 
@@ -112,8 +112,8 @@ const EntryCard = styled.div`
   transition: all 0.35s ease;
 
   &:hover {
-    border-color: rgba(37,99,235,0.3);
-    box-shadow: 0 12px 35px rgba(0,0,0,0.3), 0 0 20px rgba(37,99,235,0.08);
+    border-color: rgba(167,139,250,0.3);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.3), 0 0 20px rgba(167,139,250,0.08);
     transform: translateY(-3px);
   }
 `;
@@ -143,8 +143,8 @@ const PositionTitle = styled.h3`
 `;
 
 const DateBadge = styled.div`
-  background: rgba(37,99,235,0.12);
-  border: 1px solid rgba(37,99,235,0.25);
+  background: rgba(167,139,250,0.1);
+  border: 1px solid rgba(167,139,250,0.22);
   color: ${theme.colors.primary};
   padding: 0.35rem 0.9rem;
   border-radius: 999px;

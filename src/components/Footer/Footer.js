@@ -26,7 +26,7 @@ const FooterContainer = styled.footer`
     left: 0;
     right: 0;
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(37,99,235,0.5), rgba(129,140,248,0.5), transparent);
+    background: linear-gradient(90deg, transparent, rgba(124,58,237,0.5), rgba(167,139,250,0.5), transparent);
   }
 `;
 
@@ -42,7 +42,7 @@ const FooterContent = styled.div`
 const Logo = styled.a`
   font-size: 1.9rem;
   font-weight: 800;
-  background: linear-gradient(135deg, ${theme.colors.primary}, #818cf8);
+  background: linear-gradient(135deg, #7c3aed, #a78bfa);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -71,8 +71,8 @@ const SocialLink = styled(motion.a)`
   &:hover {
     border-color: ${theme.colors.primary};
     color: ${theme.colors.primary};
-    background: rgba(37,99,235,0.1);
-    box-shadow: 0 0 14px rgba(37,99,235,0.3);
+    background: rgba(167,139,250,0.1);
+    box-shadow: 0 0 14px rgba(167,139,250,0.3);
   }
 `;
 
@@ -97,7 +97,7 @@ const NavLinkItem = styled.li`
 
     &:hover {
       color: ${theme.colors.primary};
-      background: rgba(37,99,235,0.08);
+      background: rgba(167,139,250,0.08);
     }
   }
 `;
@@ -118,7 +118,7 @@ const Copyright = styled.p`
     text-decoration: none;
     font-weight: 500;
     transition: color 0.25s ease;
-    &:hover { color: #818cf8; }
+    &:hover { color: #c4b5fd; }
   }
 
   .heart {
@@ -135,7 +135,7 @@ const BackToTop = styled(motion.button)`
   right: 28px;
   width: 46px;
   height: 46px;
-  background: linear-gradient(135deg, ${theme.colors.primary}, #818cf8);
+  background: linear-gradient(135deg, #7c3aed, #a78bfa);
   color: white;
   border: none;
   border-radius: 50%;
@@ -144,7 +144,7 @@ const BackToTop = styled(motion.button)`
   justify-content: center;
   font-size: 1.1rem;
   cursor: pointer;
-  box-shadow: 0 0 20px rgba(37,99,235,0.4), 0 4px 15px rgba(0,0,0,0.3);
+  box-shadow: 0 0 20px rgba(167,139,250,0.4), 0 4px 15px rgba(0,0,0,0.3);
   z-index: 100;
 
   @media (max-width: ${theme.breakpoints.sm}) {

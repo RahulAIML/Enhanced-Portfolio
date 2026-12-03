@@ -21,7 +21,7 @@ const ProgressBar = styled(motion.div)`
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, #2563eb 0%, #818cf8 50%, #06b6d4 100%);
+  background: linear-gradient(90deg, #7c3aed 0%, #a78bfa 50%, #34d399 100%);
   transform-origin: 0%;
   z-index: 10000;
 `;
