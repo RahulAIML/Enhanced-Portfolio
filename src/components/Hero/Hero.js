@@ -407,10 +407,9 @@ const Hero = () => {
           </TitleRow>
 
           <Description variants={item}>
-            I build AI-powered automation systems that solve real operational problems.
-            Combining Generative AI, NLP, and backend engineering to design
-            production-ready intelligent systems that move beyond experimentation
-            into real deployment.
+            AI Engineer based in Toronto — I build multi-agent systems, LLM-powered automation,
+            and intelligent backends that move beyond experimentation into production.
+            Combining Generative AI, NLP, and computer vision to solve real operational problems.
           </Description>
 
           <ButtonRow variants={item}>
@@ -459,7 +458,7 @@ const Hero = () => {
               <p>Years Experience</p>
             </StatItem>
             <StatItem>
-              <h3>10+</h3>
+              <h3>15+</h3>
               <p>AI Projects</p>
             </StatItem>
             <StatItem>
