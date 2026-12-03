@@ -1,13 +1,30 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
 import { theme } from '../../styles/theme';
+
+const floatCard = keyframes`
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+`;
 
 const AboutSection = styled.section`
   padding: 100px 5%;
   background: ${theme.colors.background};
   position: relative;
   overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(37,99,235,0.07), transparent 70%);
+    top: -100px;
+    left: -100px;
+    border-radius: 50%;
+    pointer-events: none;
+  }
 `;
 
 const Container = styled.div`
@@ -21,28 +38,34 @@ const Container = styled.div`
 const SectionTitle = styled(motion.h2)`
   font-size: 2.5rem;
   color: ${theme.colors.text};
-  margin-bottom: 3rem;
+  margin-bottom: 1rem;
   text-align: center;
+  display: block;
   position: relative;
-  display: inline-block;
 
   &::after {
     content: '';
-    position: absolute;
-    bottom: -10px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100px;
+    display: block;
+    width: 80px;
     height: 3px;
-    background: ${theme.colors.primary};
+    background: linear-gradient(90deg, ${theme.colors.primary}, #818cf8);
+    border-radius: 2px;
+    margin: 12px auto 0;
   }
+`;
+
+const SectionSub = styled(motion.p)`
+  text-align: center;
+  color: ${theme.colors.textSecondary};
+  font-size: 0.95rem;
+  margin-bottom: 4rem;
 `;
 
 const Content = styled.div`
   display: flex;
   align-items: flex-start;
-  gap: 4rem;
-  margin-top: 2rem;
+  gap: 4.5rem;
+  width: 100%;
 
   @media (max-width: ${theme.breakpoints.lg}) {
     flex-direction: column;
@@ -54,13 +77,15 @@ const Content = styled.div`
 const TechProfileCard = styled(motion.div)`
   flex: 1;
   max-width: 420px;
-  min-width: 320px;
+  min-width: 300px;
   background: #0d1117;
-  border-radius: 10px;
-  border: 1px solid rgba(37, 99, 235, 0.35);
+  border-radius: 14px;
+  border: 1px solid rgba(37,99,235,0.3);
   overflow: hidden;
   font-family: 'Fira Code', 'Courier New', monospace;
-  box-shadow: 0 0 40px rgba(37, 99, 235, 0.12), 0 8px 32px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 0 50px rgba(37,99,235,0.1), 0 10px 40px rgba(0,0,0,0.5);
+  animation: ${floatCard} 6s ease-in-out infinite;
+  flex-shrink: 0;
 
   .card-header {
     background: #161b22;
@@ -68,22 +93,14 @@ const TechProfileCard = styled(motion.div)`
     display: flex;
     align-items: center;
     gap: 0.45rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
 
-    .dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-    }
+    .dot { width: 12px; height: 12px; border-radius: 50%; }
     .dot-red    { background: #ff5f57; }
     .dot-yellow { background: #febc2e; }
     .dot-green  { background: #28c840; }
 
-    .filename {
-      color: #8b949e;
-      font-size: 0.78rem;
-      margin-left: 0.6rem;
-    }
+    .filename { color: #8b949e; font-size: 0.78rem; margin-left: 0.6rem; }
   }
 
   .card-body {
@@ -105,20 +122,53 @@ const TechProfileCard = styled(motion.div)`
 
 const TextContent = styled(motion.div)`
   flex: 1;
+  min-width: 0;
 
-  p {
-    color: ${theme.colors.textSecondary};
-    font-size: 1.1rem;
-    line-height: 1.8;
-    margin-bottom: 1.5rem;
+  @media (max-width: ${theme.breakpoints.lg}) {
+    text-align: left;
+    width: 100%;
+  }
+`;
+
+const Para = styled(motion.p)`
+  color: ${theme.colors.textSecondary};
+  font-size: 1rem;
+  line-height: 1.85;
+  margin-bottom: 1.2rem;
+`;
+
+const StatusBadge = styled.div`
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(34,197,94,0.1);
+  border: 1px solid rgba(34,197,94,0.25);
+  color: #22c55e;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    background: #22c55e;
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.5; transform: scale(0.85); }
   }
 `;
 
 const SkillsList = styled.div`
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
-  margin-top: 2rem;
+  gap: 0.6rem 1rem;
+  margin-top: 1.8rem;
 
   @media (max-width: ${theme.breakpoints.sm}) {
     grid-template-columns: 1fr;
@@ -128,17 +178,15 @@ const SkillsList = styled.div`
 const SkillItem = styled(motion.div)`
   display: flex;
   align-items: center;
-  gap: 0.8rem;
-
-  span {
-    color: ${theme.colors.primary};
-    font-size: 0.9rem;
-  }
+  gap: 0.6rem;
+  font-size: 0.88rem;
+  color: ${theme.colors.textSecondary};
 
   &::before {
     content: '▹';
     color: ${theme.colors.primary};
-    font-size: 1.2rem;
+    font-size: 0.75rem;
+    flex-shrink: 0;
   }
 `;
 
@@ -160,19 +208,12 @@ const About = () => {
 
   const containerVariants = {
     hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.1, delayChildren: 0.3 },
-    },
+    visible: { opacity: 1, transition: { staggerChildren: 0.1, delayChildren: 0.2 } },
   };
 
   const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: { type: 'spring', stiffness: 100 },
-    },
+    hidden: { y: 16, opacity: 0 },
+    visible: { y: 0, opacity: 1, transition: { type: 'spring', stiffness: 90, damping: 14 } },
   };
 
   const codeLines = [
@@ -202,13 +243,21 @@ const About = () => {
         >
           About Me
         </SectionTitle>
+        <SectionSub
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.15 }}
+        >
+          AI engineer turning research into production systems
+        </SectionSub>
 
         <Content>
           <TechProfileCard
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, x: -40, y: 20 }}
+            whileInView={{ opacity: 1, x: 0, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.6 }}
           >
             <div className="card-header">
               <div className="dot dot-red" />
@@ -232,32 +281,32 @@ const About = () => {
             whileInView="visible"
             viewport={{ once: true }}
           >
-            <motion.p variants={itemVariants}>
+            <StatusBadge>
+              <span className="dot" />
+              Open to new opportunities
+            </StatusBadge>
+
+            <Para variants={itemVariants}>
               I build AI-powered automation systems that solve real operational problems. My work combines
               Generative AI, NLP, and backend engineering to design production-ready intelligent systems
               that move beyond experimentation into real deployment.
-            </motion.p>
+            </Para>
 
-            <motion.p variants={itemVariants}>
+            <Para variants={itemVariants}>
               I specialize in LLM-powered applications, RAG-based systems, intelligent document processing
               (OCR + NLP + Transformer models), and workflow automation through API orchestration. Currently
               focused on integrating LLMs with backend infrastructure to automate workflows and optimize
-              operational pipelines.
-            </motion.p>
+              operational pipelines at RolPlay (Mexico).
+            </Para>
 
-            <motion.p variants={itemVariants}>
-              I aim to build scalable, maintainable AI systems that reduce manual operations, improve
-              accuracy, and deliver measurable efficiency gains in production environments.
-            </motion.p>
-
-            <motion.p variants={itemVariants}>
+            <Para variants={itemVariants}>
               Technologies I work with:
-            </motion.p>
+            </Para>
 
             <SkillsList>
-              {skills.map((skill, index) => (
-                <SkillItem key={index} variants={itemVariants} custom={index}>
-                  <span>{skill}</span>
+              {skills.map((skill, i) => (
+                <SkillItem key={i} variants={itemVariants} custom={i}>
+                  {skill}
                 </SkillItem>
               ))}
             </SkillsList>
