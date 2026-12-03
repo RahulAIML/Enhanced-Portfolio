@@ -1,10 +1,16 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
 import { theme } from '../../styles/theme';
-import { FaBriefcase, FaCalendarAlt } from 'react-icons/fa';
+import { FaBriefcase, FaMapMarkerAlt } from 'react-icons/fa';
+import { FiCalendar } from 'react-icons/fi';
 
-const WorkExperienceSection = styled.section`
+const pulseGlow = keyframes`
+  0%, 100% { box-shadow: 0 0 0 2px ${theme.colors.primary}, 0 0 12px rgba(37,99,235,0.5); }
+  50%       { box-shadow: 0 0 0 2px ${theme.colors.primary}, 0 0 22px rgba(37,99,235,0.8); }
+`;
+
+const ExperienceSection = styled.section`
   padding: 100px 5%;
   background: ${theme.colors.background};
   position: relative;
@@ -19,104 +25,182 @@ const Container = styled.div`
 const SectionTitle = styled(motion.h2)`
   font-size: 2.5rem;
   color: ${theme.colors.text};
-  margin-bottom: 3rem;
+  margin-bottom: 1rem;
   text-align: center;
+  display: block;
   position: relative;
-  display: inline-block;
-  left: 50%;
-  transform: translateX(-50%);
 
   &::after {
     content: '';
-    position: absolute;
-    bottom: -10px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100px;
+    display: block;
+    width: 80px;
     height: 3px;
-    background: ${theme.colors.primary};
+    background: linear-gradient(90deg, ${theme.colors.primary}, #818cf8);
+    border-radius: 2px;
+    margin: 12px auto 0;
   }
 `;
 
-const ExperienceContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-  max-width: 900px;
+const SectionSub = styled(motion.p)`
+  text-align: center;
+  color: ${theme.colors.textSecondary};
+  font-size: 0.95rem;
+  margin-bottom: 4rem;
+`;
+
+const Timeline = styled.div`
+  position: relative;
+  max-width: 860px;
   margin: 0 auto;
+  padding-left: 2.4rem;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 18px;
+    bottom: 18px;
+    width: 2px;
+    background: linear-gradient(to bottom, ${theme.colors.primary} 0%, rgba(37,99,235,0.15) 100%);
+    border-radius: 2px;
+  }
+
+  @media (max-width: ${theme.breakpoints.sm}) {
+    padding-left: 2rem;
+  }
 `;
 
-const ExperienceItem = styled(motion.div)`
-  background: ${theme.colors.backgroundLight};
-  border-radius: 10px;
+const TimelineEntry = styled(motion.div)`
+  position: relative;
+  margin-bottom: 2.5rem;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+`;
+
+const TimelineDot = styled.div`
+  position: absolute;
+  left: -2.1rem;
+  top: 1.6rem;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: ${theme.colors.primary};
+  border: 3px solid ${theme.colors.background};
+  animation: ${pulseGlow} 3s ease-in-out infinite;
+  z-index: 1;
+
+  @media (max-width: ${theme.breakpoints.sm}) {
+    left: -1.7rem;
+    width: 14px;
+    height: 14px;
+    top: 1.8rem;
+  }
+`;
+
+const EntryCard = styled.div`
+  background: rgba(30, 41, 59, 0.55);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 14px;
   padding: 2rem;
-  box-shadow: ${theme.shadows.md};
-  border-left: 4px solid ${theme.colors.primary};
+  transition: all 0.35s ease;
+
+  &:hover {
+    border-color: rgba(37,99,235,0.3);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.3), 0 0 20px rgba(37,99,235,0.08);
+    transform: translateY(-3px);
+  }
 `;
 
-const ExperienceHeader = styled.div`
+const EntryHeader = styled.div`
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1rem;
+  align-items: flex-start;
   flex-wrap: wrap;
   gap: 1rem;
-
-  h3 {
-    font-size: 1.5rem;
-    color: ${theme.colors.primary};
-    margin: 0;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .date {
-    background: rgba(37, 99, 235, 0.1);
-    color: ${theme.colors.primary};
-    padding: 0.3rem 0.8rem;
-    border-radius: 20px;
-    font-size: 0.9rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
+  margin-bottom: 0.6rem;
 `;
 
-const CompanyInfo = styled.div`
-  font-size: 1.1rem;
+const PositionTitle = styled.h3`
+  font-size: 1.35rem;
   color: ${theme.colors.text};
-  margin-bottom: 0.5rem;
+  font-weight: 600;
   display: flex;
   align-items: center;
   gap: 0.5rem;
+
+  svg {
+    color: ${theme.colors.primary};
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
 `;
 
-const EmploymentType = styled.span`
-  font-size: 0.85rem;
+const DateBadge = styled.div`
+  background: rgba(37,99,235,0.12);
+  border: 1px solid rgba(37,99,235,0.25);
+  color: ${theme.colors.primary};
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+  font-family: 'Fira Code', monospace;
+
+  svg { font-size: 0.75rem; }
+`;
+
+const CompanyRow = styled.div`
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 0.4rem;
+`;
+
+const CompanyName = styled.span`
+  font-size: 1.05rem;
+  color: ${theme.colors.primary};
+  font-weight: 500;
+`;
+
+const MetaBadge = styled.span`
+  font-size: 0.75rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(148,163,184,0.1);
   color: ${theme.colors.textSecondary};
-  margin-bottom: 1rem;
-  display: block;
+  border: 1px solid rgba(148,163,184,0.15);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
 `;
 
-const Responsibilities = styled.ul`
-  margin: 1rem 0 0 1.5rem;
-  padding: 0;
+const BulletList = styled.ul`
+  margin-top: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+`;
 
-  li {
-    color: ${theme.colors.textSecondary};
-    margin-bottom: 0.5rem;
-    line-height: 1.6;
-    position: relative;
+const BulletItem = styled.li`
+  color: ${theme.colors.textSecondary};
+  font-size: 0.93rem;
+  line-height: 1.65;
+  padding-left: 1.3rem;
+  position: relative;
 
-    &::before {
-      content: '•';
-      color: ${theme.colors.primary};
-      font-weight: bold;
-      display: inline-block;
-      width: 1em;
-      margin-left: -1em;
-    }
+  &::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: ${theme.colors.primary};
+    font-size: 0.75rem;
+    top: 0.08em;
   }
 `;
 
@@ -126,36 +210,40 @@ const WorkExperience = () => {
       id: 1,
       position: 'AI Researcher',
       company: 'RolPlay',
-      employmentType: 'Full-time · Remote',
+      type: 'Full-time',
+      mode: 'Remote',
       location: 'Mexico',
       date: 'Nov 2025 – Present',
+      current: true,
       responsibilities: [
         'Building and optimizing AI-driven products across conversational AI, workflow automation, and intelligent document systems.',
         'Developing AI-powered coaching and communication platforms, language assessment applications, dashboard systems, and scalable automation workflows for business operations.',
-        'Driving AI automation using Make and Zapier — integrating CRM systems, WhatsApp workflows, email automation, and webhook pipelines to improve operational efficiency and user engagement.',
-        'Conducting in-depth research on large language models, multimodal AI systems, and avatar-based AI solutions to enhance product intelligence and support strategic AI implementation.',
-        'Key areas: Generative AI & LLM research, conversational AI architecture, AI-powered dashboards, multi-tenant systems, and product strategy through AI model evaluation and experimentation.',
+        'Driving AI automation using Make and Zapier — integrating CRM systems, WhatsApp workflows, email automation, and webhook pipelines.',
+        'Conducting in-depth research on large language models, multimodal AI systems, and avatar-based AI solutions to enhance product intelligence.',
+        'Key areas: Generative AI & LLM research, conversational AI architecture, AI-powered dashboards, multi-tenant systems, and AI model evaluation.',
       ],
     },
     {
       id: 2,
       position: 'Machine Learning Engineer',
       company: '99IDEAS INFOTECH SERVICES',
-      employmentType: 'Full-time · Remote',
-      location: 'Pune District, Maharashtra, India',
+      type: 'Full-time',
+      mode: 'Remote',
+      location: 'Pune, India',
       date: 'Mar 2025 – Nov 2025',
+      current: false,
       responsibilities: [
-        'Fine-tuned the Gemma language model on a custom dataset (formatted via Hugging Face APIs) to build a high-accuracy document information extractor, achieving 90%+ validation accuracy.',
-        'Designed and deployed a production-grade document processing system converting unstructured documents into structured JSON using NLP and transformer-based models like LayoutLM and Donut.',
-        'Built and deployed RESTful APIs using Django REST Framework and Docker; validated all API endpoints using Postman with comprehensive test coverage.',
+        'Fine-tuned the Gemma language model on a custom dataset via Hugging Face APIs to build a high-accuracy document information extractor (90%+ validation accuracy).',
+        'Designed and deployed a production-grade document processing system converting unstructured documents into structured JSON using NLP and transformer-based models (LayoutLM, Donut).',
+        'Built and deployed RESTful APIs using Django REST Framework and Docker; validated all endpoints using Postman with comprehensive test coverage.',
         'Worked closely with frontend and backend teams to integrate AI services seamlessly into a live production environment.',
-        'Followed Agile development practices, using Git for version control and contributing directly to a customer-facing product.',
+        'Followed Agile development practices using Git for version control, contributing directly to a customer-facing product.',
       ],
     },
   ];
 
   return (
-    <WorkExperienceSection id="experience">
+    <ExperienceSection id="experience">
       <Container>
         <SectionTitle
           initial={{ opacity: 0, y: -20 }}
@@ -165,44 +253,63 @@ const WorkExperience = () => {
         >
           Work Experience
         </SectionTitle>
+        <SectionSub
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.15 }}
+        >
+          Professional roles in AI engineering and machine learning
+        </SectionSub>
 
-        <ExperienceContainer>
-          {experiences.map((exp) => (
-            <ExperienceItem
+        <Timeline>
+          {experiences.map((exp, i) => (
+            <TimelineEntry
               key={exp.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.1 * exp.id }}
+              transition={{ duration: 0.5, delay: i * 0.15 }}
             >
-              <ExperienceHeader>
-                <h3>
-                  <FaBriefcase />
-                  {exp.position}
-                </h3>
-                <div className="date">
-                  <FaCalendarAlt />
-                  {exp.date}
-                </div>
-              </ExperienceHeader>
+              <TimelineDot />
+              <EntryCard>
+                <EntryHeader>
+                  <PositionTitle>
+                    <FaBriefcase />
+                    {exp.position}
+                  </PositionTitle>
+                  <DateBadge>
+                    <FiCalendar />
+                    {exp.date}
+                  </DateBadge>
+                </EntryHeader>
 
-              <CompanyInfo>
-                {exp.company} • {exp.location}
-              </CompanyInfo>
-              <EmploymentType>{exp.employmentType}</EmploymentType>
+                <CompanyRow>
+                  <CompanyName>{exp.company}</CompanyName>
+                  <MetaBadge>{exp.type}</MetaBadge>
+                  <MetaBadge>{exp.mode}</MetaBadge>
+                  <MetaBadge>
+                    <FaMapMarkerAlt style={{ fontSize: '0.65rem' }} />
+                    {exp.location}
+                  </MetaBadge>
+                  {exp.current && (
+                    <MetaBadge style={{ background: 'rgba(34,197,94,0.12)', color: '#22c55e', borderColor: 'rgba(34,197,94,0.25)' }}>
+                      ● Current
+                    </MetaBadge>
+                  )}
+                </CompanyRow>
 
-              <div>
-                <Responsibilities>
-                  {exp.responsibilities.map((responsibility, index) => (
-                    <li key={index}>{responsibility}</li>
+                <BulletList>
+                  {exp.responsibilities.map((r, idx) => (
+                    <BulletItem key={idx}>{r}</BulletItem>
                   ))}
-                </Responsibilities>
-              </div>
-            </ExperienceItem>
+                </BulletList>
+              </EntryCard>
+            </TimelineEntry>
           ))}
-        </ExperienceContainer>
+        </Timeline>
       </Container>
-    </WorkExperienceSection>
+    </ExperienceSection>
   );
 };
 

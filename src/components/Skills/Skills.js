@@ -22,30 +22,34 @@ const Container = styled.div`
 const SectionTitle = styled(motion.h2)`
   font-size: 2.5rem;
   color: ${theme.colors.text};
-  margin-bottom: 3rem;
+  margin-bottom: 1rem;
   text-align: center;
+  display: block;
   position: relative;
-  display: inline-block;
-  left: 50%;
-  transform: translateX(-50%);
 
   &::after {
     content: '';
-    position: absolute;
-    bottom: -10px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100px;
+    display: block;
+    width: 80px;
     height: 3px;
-    background: ${theme.colors.primary};
+    background: linear-gradient(90deg, ${theme.colors.primary}, #818cf8);
+    border-radius: 2px;
+    margin: 12px auto 0;
   }
+`;
+
+const SectionSub = styled(motion.p)`
+  text-align: center;
+  color: ${theme.colors.textSecondary};
+  font-size: 0.95rem;
+  margin-bottom: 3.5rem;
 `;
 
 const SkillsContainer = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
-  margin-top: 3rem;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
 
   @media (max-width: ${theme.breakpoints.sm}) {
     grid-template-columns: 1fr;
@@ -53,28 +57,45 @@ const SkillsContainer = styled.div`
 `;
 
 const SkillCategory = styled(motion.div)`
-  background: ${theme.colors.background};
-  border-radius: 10px;
-  padding: 2rem;
-  box-shadow: ${theme.shadows.lg};
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 14px;
+  padding: 1.8rem;
   transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, ${theme.colors.primary}, #818cf8);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
 
   &:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    border-color: rgba(37,99,235,0.25);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.3), 0 0 18px rgba(37,99,235,0.07);
+    transform: translateY(-4px);
+
+    &::before { opacity: 1; }
   }
 
   h3 {
     display: flex;
     align-items: center;
-    gap: 0.8rem;
+    gap: 0.75rem;
     color: ${theme.colors.primary};
-    font-size: 1.5rem;
-    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 1.4rem;
 
-    svg {
-      font-size: 1.8rem;
-    }
+    svg { font-size: 1.3rem; flex-shrink: 0; }
   }
 `;
 
@@ -82,49 +103,52 @@ const SkillsList = styled.ul`
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.85rem;
 `;
 
 const SkillItem = styled(motion.li)`
   display: flex;
   align-items: center;
-  gap: 1rem;
-  padding: 0.8rem 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-
-  &:last-child {
-    border-bottom: none;
-  }
+  gap: 0.85rem;
 
   .icon {
-    font-size: 1.8rem;
+    font-size: 1.5rem;
     color: ${theme.colors.primary};
-    min-width: 30px;
+    min-width: 26px;
     display: flex;
     justify-content: center;
+    flex-shrink: 0;
+    opacity: 0.85;
   }
 
   .skill-info {
+    flex: 1;
+    min-width: 0;
+
     h4 {
       color: ${theme.colors.text};
-      font-size: 1.1rem;
-      margin-bottom: 0.3rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .skill-level {
-      height: 5px;
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 5px;
+    .skill-track {
+      height: 4px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 999px;
       overflow: hidden;
-      margin-top: 0.5rem;
-
-      .level {
-        height: 100%;
-        background: ${theme.colors.primary};
-        border-radius: 5px;
-      }
     }
   }
+`;
+
+const SkillBar = styled(motion.div)`
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, ${theme.colors.primary} 0%, #818cf8 60%, #06b6d4 100%);
+  box-shadow: 0 0 6px rgba(129,140,248,0.4);
 `;
 
 const skillsData = [
@@ -226,88 +250,79 @@ const skillsData = [
   },
 ];
 
-const Skills = () => {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.3,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        type: 'spring',
-        stiffness: 100,
-      },
-    },
-  };
-
-  return (
-    <SkillsSection id="skills">
-      <Container>
-        <SectionTitle
-          initial={{ opacity: 0, y: -20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-        >
-          My Skills
-        </SectionTitle>
-
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-        >
-          <SkillsContainer>
-            {skillsData.map((category, index) => (
-              <SkillCategory
-                key={index}
-                variants={itemVariants}
-                custom={index}
-              >
-                <h3>
-                  {category.icon}
-                  {category.title}
-                </h3>
-                <SkillsList>
-                  {category.skills.map((skill, idx) => (
-                    <SkillItem
-                      key={idx}
-                      initial={{ opacity: 0, x: -20 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: 0.1 * idx }}
-                    >
-                      <div className="icon">{skill.icon}</div>
-                      <div className="skill-info">
-                        <h4>{skill.name}</h4>
-                        <div className="skill-level">
-                          <div
-                            className="level"
-                            style={{ width: `${skill.level}%` }}
-                          />
-                        </div>
-                      </div>
-                    </SkillItem>
-                  ))}
-                </SkillsList>
-              </SkillCategory>
-            ))}
-          </SkillsContainer>
-        </motion.div>
-      </Container>
-    </SkillsSection>
-  );
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { staggerChildren: 0.1, delayChildren: 0.2 } },
 };
+
+const categoryVariants = {
+  hidden: { y: 24, opacity: 0 },
+  visible: { y: 0, opacity: 1, transition: { type: 'spring', stiffness: 90, damping: 14 } },
+};
+
+const Skills = () => (
+  <SkillsSection id="skills">
+    <Container>
+      <SectionTitle
+        initial={{ opacity: 0, y: -20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+      >
+        My Skills
+      </SectionTitle>
+      <SectionSub
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5, delay: 0.15 }}
+      >
+        Technologies and tools I work with
+      </SectionSub>
+
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+      >
+        <SkillsContainer>
+          {skillsData.map((category, ci) => (
+            <SkillCategory key={ci} variants={categoryVariants}>
+              <h3>
+                {category.icon}
+                {category.title}
+              </h3>
+              <SkillsList>
+                {category.skills.map((skill, si) => (
+                  <SkillItem
+                    key={si}
+                    initial={{ opacity: 0, x: -16 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.08 * si }}
+                  >
+                    <div className="icon">{skill.icon}</div>
+                    <div className="skill-info">
+                      <h4>{skill.name}</h4>
+                      <div className="skill-track">
+                        <SkillBar
+                          initial={{ width: 0 }}
+                          whileInView={{ width: `${skill.level}%` }}
+                          viewport={{ once: true }}
+                          transition={{ duration: 1.1, delay: 0.15 + si * 0.07, ease: 'easeOut' }}
+                        />
+                      </div>
+                    </div>
+                  </SkillItem>
+                ))}
+              </SkillsList>
+            </SkillCategory>
+          ))}
+        </SkillsContainer>
+      </motion.div>
+    </Container>
+  </SkillsSection>
+);
 
 export default Skills;

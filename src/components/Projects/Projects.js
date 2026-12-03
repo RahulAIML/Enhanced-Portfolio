@@ -1,12 +1,17 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
 import { theme } from '../../styles/theme';
-import { FiGithub, FiExternalLink, FiFolder } from 'react-icons/fi';
+import { FiGithub, FiExternalLink, FiFolder, FiCpu, FiCode } from 'react-icons/fi';
+
+const shimmer = keyframes`
+  0%   { background-position: 200% center; }
+  100% { background-position: -200% center; }
+`;
 
 const ProjectsSection = styled.section`
   padding: 100px 5%;
-  background: ${theme.colors.background};
+  background: ${theme.colors.backgroundLight};
   position: relative;
   overflow: hidden;
 `;
@@ -19,141 +24,172 @@ const Container = styled.div`
 const SectionTitle = styled(motion.h2)`
   font-size: 2.5rem;
   color: ${theme.colors.text};
-  margin-bottom: 3rem;
+  margin-bottom: 1rem;
   text-align: center;
+  display: block;
   position: relative;
-  display: inline-block;
-  left: 50%;
-  transform: translateX(-50%);
 
   &::after {
     content: '';
-    position: absolute;
-    bottom: -10px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100px;
+    display: block;
+    width: 80px;
     height: 3px;
-    background: ${theme.colors.primary};
+    background: linear-gradient(90deg, ${theme.colors.primary}, #818cf8);
+    border-radius: 2px;
+    margin: 12px auto 0;
   }
 `;
 
-const ProjectThumb = styled.div`
-  height: 160px;
-  border-radius: 10px;
-  background: ${({ $category }) =>
-    $category === 'aiml'
-      ? 'linear-gradient(135deg, #0ea5e9 0%, #22c55e 100%)'
-      : 'linear-gradient(135deg, #6366f1 0%, #22d3ee 100%)'};
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  margin-bottom: 1rem;
-  position: relative;
-  overflow: hidden;
-  box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.15);
-
-  .icon {
-    font-size: 2.2rem;
-    opacity: 0.9;
-  }
+const SectionSub = styled(motion.p)`
+  text-align: center;
+  color: ${theme.colors.textSecondary};
+  font-size: 0.95rem;
+  margin-bottom: 2.5rem;
 `;
 
 const Filters = styled.div`
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 0.75rem;
   margin-bottom: 3rem;
 `;
 
 const FilterButton = styled(motion.button)`
-  background: ${({ $active }) => ($active ? theme.colors.primary : 'transparent')};
-  border: 1px solid ${theme.colors.primary};
-  color: ${({ $active }) => ($active ? theme.colors.background : theme.colors.primary)};
-  padding: 0.5rem 1.5rem;
-  border-radius: 30px;
-  font-size: 1rem;
+  background: ${({ $active }) => $active
+    ? 'linear-gradient(135deg, #2563eb 0%, #818cf8 100%)'
+    : 'transparent'};
+  border: 1px solid ${({ $active }) => $active
+    ? 'transparent'
+    : 'rgba(37,99,235,0.35)'};
+  color: ${({ $active }) => $active ? '#fff' : theme.colors.primary};
+  padding: 0.5rem 1.6rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
   cursor: pointer;
-  transition: all 0.3s ease;
+  font-family: inherit;
+  transition: all 0.25s ease;
+  box-shadow: ${({ $active }) => $active ? '0 0 18px rgba(37,99,235,0.35)' : 'none'};
 
   &:hover {
-    background: ${theme.colors.primary};
-    color: ${theme.colors.background};
+    background: ${({ $active }) => !$active && 'rgba(37,99,235,0.08)'};
+    border-color: ${theme.colors.primary};
   }
 `;
 
 const ProjectsGrid = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-  gap: 2rem;
-  margin-top: 2rem;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 1.6rem;
 
   @media (max-width: ${theme.breakpoints.sm}) {
     grid-template-columns: 1fr;
   }
 `;
 
-const ProjectCard = styled(motion.div)`
-  background: ${theme.colors.backgroundLight};
+const ProjectThumb = styled.div`
+  height: 150px;
   border-radius: 10px;
+  background: ${({ $category }) =>
+    $category === 'aiml'
+      ? 'linear-gradient(135deg, #0c4a6e 0%, #0ea5e9 40%, #22c55e 100%)'
+      : 'linear-gradient(135deg, #312e81 0%, #6366f1 40%, #22d3ee 100%)'};
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 1.2rem;
+  position: relative;
   overflow: hidden;
-  box-shadow: ${theme.shadows.lg};
+  flex-shrink: 0;
+
+  .icon { font-size: 2.4rem; filter: drop-shadow(0 2px 8px rgba(0,0,0,0.3)); }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, transparent 60%);
+  }
+`;
+
+const ProjectCard = styled(motion.div)`
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 16px;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   height: 100%;
   padding: 1.5rem;
-  transition: box-shadow 0.3s ease;
+  position: relative;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(37,99,235,0.6), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
 
   &:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 20px 30px -15px rgba(2, 12, 27, 0.7);
+    border-color: rgba(37,99,235,0.3);
+    box-shadow: 0 20px 45px rgba(0,0,0,0.4), 0 0 25px rgba(37,99,235,0.08);
+    transform: translateY(-6px);
+
+    &::before { opacity: 1; }
   }
 
   .project-title {
     color: ${theme.colors.text};
-    font-size: 1.4rem;
+    font-size: 1.25rem;
     font-weight: 600;
-    margin-bottom: 0.8rem;
+    margin-bottom: 0.65rem;
   }
 
   .project-description {
     color: ${theme.colors.textSecondary};
-    font-size: 0.95rem;
-    line-height: 1.6;
-    margin-bottom: 1.2rem;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    margin-bottom: 1rem;
     flex: 1;
   }
 
   .project-badges {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 1rem;
+    gap: 0.4rem;
+    margin-bottom: 0.9rem;
 
     span {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       color: #10b981;
-      background: rgba(16, 185, 129, 0.12);
-      padding: 0.25rem 0.6rem;
+      background: rgba(16,185,129,0.1);
+      padding: 0.2rem 0.6rem;
       border-radius: 999px;
-      border: 1px solid rgba(16, 185, 129, 0.25);
+      border: 1px solid rgba(16,185,129,0.22);
     }
   }
 
   .project-tech {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.6rem;
-    margin-bottom: 1.2rem;
+    gap: 0.5rem;
+    margin-bottom: 1.1rem;
 
     span {
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       color: ${theme.colors.primary};
-      background: rgba(37, 99, 235, 0.1);
-      padding: 0.25rem 0.7rem;
-      border-radius: 20px;
+      background: rgba(37,99,235,0.1);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid rgba(37,99,235,0.18);
     }
   }
 
@@ -161,24 +197,24 @@ const ProjectCard = styled(motion.div)`
     display: flex;
     gap: 1rem;
     margin-top: auto;
-    padding-top: 0.5rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
 
     a {
-      color: ${theme.colors.primary};
+      color: ${theme.colors.textSecondary};
       display: flex;
       align-items: center;
       gap: 0.4rem;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       text-decoration: none;
-      transition: all 0.3s ease;
+      transition: all 0.25s ease;
 
       &:hover {
-        color: ${theme.colors.primaryLight};
+        color: ${theme.colors.primary};
         transform: translateY(-2px);
       }
 
-      svg { font-size: 1rem; }
+      svg { font-size: 0.95rem; }
     }
   }
 `;
@@ -270,8 +306,8 @@ const Projects = () => {
   const [activeFilter, setActiveFilter] = useState('all');
 
   const filters = [
-    { id: 'all', name: 'All' },
-    { id: 'aiml', name: 'AI/ML' },
+    { id: 'all', name: 'All Projects' },
+    { id: 'aiml', name: 'AI / ML' },
     { id: 'frontend', name: 'Frontend' },
   ];
 
@@ -290,6 +326,14 @@ const Projects = () => {
         >
           My Projects
         </SectionTitle>
+        <SectionSub
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.15 }}
+        >
+          A selection of AI/ML systems and frontend applications
+        </SectionSub>
 
         <Filters>
           {filters.map((filter) => (
@@ -297,8 +341,8 @@ const Projects = () => {
               key={filter.id}
               $active={activeFilter === filter.id}
               onClick={() => setActiveFilter(filter.id)}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.96 }}
             >
               {filter.name}
             </FilterButton>
@@ -310,13 +354,17 @@ const Projects = () => {
             {filteredProjects.map((project, index) => (
               <ProjectCard
                 key={project.id}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.3, delay: index * 0.07 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.3, delay: index * 0.06 }}
               >
                 <ProjectThumb $category={project.category}>
-                  <FiFolder className="icon" />
+                  {project.category === 'aiml' ? (
+                    <FiCpu className="icon" />
+                  ) : (
+                    <FiCode className="icon" />
+                  )}
                 </ProjectThumb>
 
                 <h3 className="project-title">{project.title}</h3>
@@ -334,15 +382,13 @@ const Projects = () => {
 
                 <div className="project-links">
                   {project.github && (
-                    <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label="View source code on GitHub">
-                      <FiGithub />
-                      View Code
+                    <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label="View source on GitHub">
+                      <FiGithub /> View Code
                     </a>
                   )}
                   {project.demo && (
                     <a href={project.demo} target="_blank" rel="noopener noreferrer" aria-label="Open live demo">
-                      <FiExternalLink />
-                      Live Demo
+                      <FiExternalLink /> Live Demo
                     </a>
                   )}
                 </div>
